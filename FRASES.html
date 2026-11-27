@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3c">
+<title>MOTIVA-T</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+background:#080f25;
+color:white;
+}
+
+.app{
+width:100%;
+max-width:480px;
+min-height:100vh;
+margin:auto;
+background:linear-gradient(180deg,#101b3c,#172c56);
+padding-bottom:90px;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:23px 20px;
+background:#111d40;
+}
+
+header h1{font-size:27px;color:#75c5ff;letter-spacing:2px}
+header p{font-size:12px;color:#aabbdc;margin-top:5px}
+
+.avatar{
+width:45px;height:45px;border-radius:50%;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#2196f3,#8e55dd);
+font-size:21px;font-weight:bold;
+}
+
+main{padding:18px}
+
+.pantalla{display:none;animation:aparecer .3s}
+.pantalla.activa{display:block}
+
+@keyframes aparecer{
+from{opacity:0;transform:translateY(8px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.saludo{padding:15px 3px 22px}
+.saludo p{color:#78c9ff;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:10px}
+.saludo h2{font-size:27px;line-height:1.3}
+
+.frase-card{
+padding:24px 19px;
+border-radius:23px;
+background:linear-gradient(145deg,#245caa,#553b9d);
+text-align:center;
+box-shadow:0 12px 30px #0004;
+}
+
+.etiqueta{font-size:11px;color:#c9e6ff;letter-spacing:2px;font-weight:bold;margin-bottom:18px}
+
+#categoriaActual{color:#a8d9ff;font-size:11px;font-weight:bold;margin-bottom:13px}
+
+#frase{
+font-size:23px;
+line-height:1.55;
+min-height:130px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.firma{color:#c9dfff;margin:12px 0 20px;font-size:13px}
+
+button{font-family:inherit;cursor:pointer;border:none}
+
+.btn-generar{
+width:100%;
+padding:16px;
+border-radius:14px;
+background:white;
+color:#2453a0;
+font-size:15px;
+font-weight:bold;
+}
+
+.acciones{
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:19px;
+}
+
+.acciones button{
+background:#ffffff22;
+color:white;
+width:48px;height:48px;
+border-radius:14px;
+font-size:20px;
+}
+
+button:active{transform:scale(.96)}
+
+#mensaje{font-size:12px;color:#a5ffd3;min-height:18px;margin-top:12px}
+
+.estadisticas{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:19px;
+}
+
+.stat{
+background:#ffffff0e;
+padding:14px 5px;
+text-align:center;
+border-radius:15px;
+}
+
+.stat span{display:block;font-size:20px}
+.stat strong{display:block;color:#7ccaff;font-size:21px;margin:6px 0}
+.stat small{color:#bdcce6;font-size:10px}
+
+.bloque{margin-top:27px}
+.bloque h3{font-size:17px;margin-bottom:15px}
+
+.categorias{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.categorias button{
+min-height:78px;
+border-radius:14px;
+background:#243c68;
+color:white;
+font-size:13px;
+line-height:1.8;
+}
+
+.categorias button:active,.lista-categorias button:active{background:#367fce}
+
+.frase-dia{
+margin-top:24px;
+background:#ffffff0d;
+border:1px solid #ffffff19;
+border-radius:18px;
+padding:20px;
+}
+
+.frase-dia span{color:#7dc9ff;font-size:11px;font-weight:bold}
+.frase-dia h3{font-size:18px;line-height:1.6;margin:13px 0}
+
+.frase-dia button{
+background:#284b83;color:white;
+padding:10px 14px;border-radius:10px;
+}
+
+.titulo{font-size:25px;margin:12px 0}
+.subtitulo{color:#a9bbd8;margin-bottom:22px;font-size:14px}
+
+.lista-categorias{display:grid;gap:11px}
+
+.lista-categorias button{
+padding:17px;
+border-radius:13px;
+text-align:left;
+background:#243c68;
+color:white;
+font-size:15px;
+}
+
+.resultado-categoria{
+margin-top:20px;
+padding:20px;
+border-radius:15px;
+background:#ffffff10;
+line-height:1.7;
+}
+
+.favorito-item{
+background:#243d69;
+border-radius:14px;
+padding:16px;
+margin-bottom:12px;
+line-height:1.6;
+}
+
+.favorito-item p{font-size:14px}
+.favorito-item small{display:block;color:#91caff;margin-top:8px}
+
+.botones-favorito{display:flex;gap:9px;margin-top:13px}
+
+.botones-favorito button{
+padding:10px;
+border-radius:9px;
+background:#42649a;
+color:white;
+}
+
+.botones-favorito .eliminar{background:#a63e5c}
+
+.perfil-card{
+text-align:center;
+background:#ffffff0d;
+padding:25px 18px;
+border-radius:22px;
+}
+
+.perfil-icono{
+width:85px;height:85px;
+margin:0 auto 15px;
+display:grid;place-items:center;
+border-radius:25px;
+background:linear-gradient(135deg,#258de9,#8452dc);
+font-size:45px;
+}
+
+.perfil-card h2{color:#7bcaff;margin-bottom:8px}
+.perfil-card>p{color:#c0cee4;font-size:13px}
+
+.perfil-dato{
+display:flex;
+justify-content:space-between;
+background:#243b66;
+padding:16px;
+border-radius:12px;
+margin-top:12px;
+}
+
+.perfil-dato strong{color:#78caff}
+.perfil-dato span{font-size:12px}
+.creditos{margin-top:25px;line-height:1.7}
+
+.navegacion{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:480px;
+height:75px;
+background:#101b3c;
+border-top:1px solid #ffffff1b;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:10;
+padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-btn{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:5px;
+color:#8c9ebf;
+background:transparent;
+padding:8px 13px;
+}
+
+.nav-btn span{font-size:23px}
+.nav-btn small{font-size:10px}
+.nav-btn.activo{color:#73caff}
+
+@media(min-width:600px){
+body{padding:20px 0}
+.app{min-height:850px;border-radius:25px;overflow:hidden;box-shadow:0 10px 50px #0007}
+.navegacion{bottom:20px;border-radius:0 0 25px 25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<div>
+<h1>MOTIVA-T ✦</h1>
+<p>Tu inspiración comienza aquí</p>
+</div>
+<div class="avatar">M</div>
+</header>
+
+<main>
+
+<section id="inicio" class="pantalla activa">
+
+<div class="saludo">
+<p>BIENVENIDO A MOTIVA-T</p>
+<h2>¡Hoy puedes lograr<br>grandes cosas!</h2>
+</div>
+
+<div class="frase-card">
+<div class="etiqueta">✦ FRASE MOTIVADORA</div>
+<div id="categoriaActual">INSPIRACIÓN</div>
+<h2 id="frase">Nunca dejes de creer en ti.</h2>
+<p class="firma">— MOTIVA-T</p>
+
+<button class="btn-generar" onclick="nuevaFrase()">✨ Generar nueva frase</button>
+
+<div class="acciones">
+<button onclick="guardarFavorito()">❤️</button>
+<button onclick="copiarFrase()">📋</button>
+<button onclick="compartir()">📲</button>
+</div>
+<p id="mensaje"></p>
+</div>
+
+<div class="estadisticas">
+<div class="stat"><span>📚</span><strong id="cantidadFrases">1000</strong><small>Frases</small></div>
+<div class="stat"><span>❤️</span><strong id="cantidadFavoritos">0</strong><small>Favoritos</small></div>
+<div class="stat"><span>👁️</span><strong id="cantidadVistas">0</strong><small>Vistas</small></div>
+</div>
+
+<div class="bloque">
+<h3>🔥 Explora categorías</h3>
+<div class="categorias">
+<button onclick="seleccionarCategoria('Superación personal')">💪<br>Superación</button>
+<button onclick="seleccionarCategoria('Éxito y metas')">🏆<br>Éxito</button>
+<button onclick="seleccionarCategoria('Disciplina')">🔥<br>Disciplina</button>
+<button onclick="seleccionarCategoria('Deporte y esfuerzo')">⚽<br>Deporte</button>
+<button onclick="seleccionarCategoria('Amor propio')">❤️<br>Amor propio</button>
+<button onclick="seleccionarCategoria('Confianza')">🌟<br>Confianza</button>
+<button onclick="seleccionarCategoria('Sueños y futuro')">🚀<br>Sueños</button>
+<button onclick="seleccionarCategoria('Estudio y aprendizaje')">📚<br>Estudio</button>
+<button onclick="seleccionarCategoria('Mentalidad positiva')">🧠<br>Mentalidad</button>
+<button onclick="seleccionarCategoria('Perseverancia')">🌈<br>Perseverancia</button>
+</div>
+</div>
+
+<div class="frase-dia">
+<span>🌟 MENSAJE DEL DÍA</span>
+<h3 id="fraseDia"></h3>
+<button onclick="copiarDia()">📋 Copiar frase</button>
+</div>
+
+</section>
+
+<section id="categorias" class="pantalla">
+<h2 class="titulo">Mis categorías</h2>
+<p class="subtitulo">Encuentra la inspiración que necesitas.</p>
+
+<div class="lista-categorias">
+<button onclick="seleccionarCategoria('Todas')">🌈 Todas las frases</button>
+<button onclick="seleccionarCategoria('Superación personal')">💪 Superación personal</button>
+<button onclick="seleccionarCategoria('Éxito y metas')">🏆 Éxito y metas</button>
+<button onclick="seleccionarCategoria('Disciplina')">🔥 Disciplina</button>
+<button onclick="seleccionarCategoria('Mentalidad positiva')">🧠 Mentalidad positiva</button>
+<button onclick="seleccionarCategoria('Amor propio')">❤️ Amor propio</button>
+<button onclick="seleccionarCategoria('Deporte y esfuerzo')">⚽ Deporte y esfuerzo</button>
+<button onclick="seleccionarCategoria('Sueños y futuro')">🚀 Sueños y futuro</button>
+<button onclick="seleccionarCategoria('Confianza')">🌟 Confianza</button>
+<button onclick="seleccionarCategoria('Estudio y aprendizaje')">📚 Estudio y aprendizaje</button>
+<button onclick="seleccionarCategoria('Perseverancia')">🌈 Perseverancia</button>
+</div>
+<div class="resultado-categoria" id="resultadoCategoria">Selecciona una categoría.</div>
+</section>
+
+<section id="favoritos" class="pantalla">
+<h2 class="titulo">❤️ Mis favoritos</h2>
+<p class="subtitulo">Tus frases más especiales.</p>
+<div id="listaFavoritos"></div>
+</section>
+
+<section id="perfil" class="pantalla">
+<div class="perfil-card">
+<div class="perfil-icono">✦</div>
+<h2>MOTIVA-T</h2>
+<p>Tu espacio de inspiración personal.</p>
+<div class="perfil-dato"><strong>1.000</strong><span>Frases disponibles</span></div>
+<div class="perfil-dato"><strong>10</strong><span>Categorías</span></div>
+<div class="perfil-dato"><strong id="perfilFavoritos">0</strong><span>Favoritos</span></div>
+<p class="creditos">Cree en ti. Trabaja por tus sueños. Nunca dejes de aprender.</p>
+</div>
+</section>
+
+</main>
+
+<nav class="navegacion">
+<button class="nav-btn activo" onclick="irA('inicio',this)"><span>⌂</span><small>Inicio</small></button>
+<button class="nav-btn" onclick="irA('categorias',this)"><span>▦</span><small>Categorías</small></button>
+<button class="nav-btn" onclick="irA('favoritos',this)"><span>♥</span><small>Favoritos</small></button>
+<button class="nav-btn" onclick="irA('perfil',this)"><span>●</span><small>Perfil</small></button>
+</nav>
+
+</div>
+
+<script>
+
+// =================================
+// BANCO DE 1000 FRASES
+// =================================
+
+const banco = {
+"Superación personal":{
+a:[
+"Cada día tienes una nueva oportunidad.",
+"Los obstáculos no definen tu destino.",
+"Tu crecimiento comienza cuando decides cambiar.",
+"Las dificultades también enseñan lecciones.",
+"Avanzar poco a poco sigue siendo avanzar.",
+"Tu pasado no limita tu futuro.",
+"La valentía aparece cuando decides intentarlo.",
+"Cada experiencia puede hacerte más fuerte.",
+"El cambio comienza con una decisión.",
+"Siempre puedes aprender algo nuevo."
+],
+b:[
+"No tengas miedo de comenzar otra vez.",
+"Confía en el proceso y sigue adelante.",
+"Las pequeñas mejoras construyen grandes cambios.",
+"Tu esfuerzo de hoy tendrá valor mañana.",
+"Aprende, mejora y vuelve a intentarlo.",
+"Cada paso te acerca a una mejor versión de ti.",
+"Lo importante es no abandonar tus objetivos.",
+"Crecer requiere paciencia y determinación.",
+"Transforma cada reto en una oportunidad.",
+"Tu historia todavía tiene mucho por escribir."
+]
+},
+"Éxito y metas":{
+a:[
+"El éxito comienza con una meta clara.",
+"Los grandes logros nacen de pequeñas acciones.",
+"Un sueño necesita un plan.",
+"Cada objetivo merece dedicación.",
+"El futuro recompensa la preparación.",
+"Las metas dan dirección a tus esfuerzos.",
+"El éxito se construye todos los días.",
+"Una decisión valiente puede cambiar tu camino.",
+"Los resultados comienzan con una intención.",
+"Tu ambición necesita trabajo."
+],
+b:[
+"Define lo que quieres y trabaja por conseguirlo.",
+"No esperes el momento perfecto para empezar.",
+"Organiza tus pasos y mantén la constancia.",
+"Cada avance cuenta, aunque parezca pequeño.",
+"Convierte tus ideas en acciones.",
+"El compromiso te acerca a tus objetivos.",
+"Celebra tus avances y sigue creciendo.",
+"Los sueños necesitan disciplina y paciencia.",
+"Trabaja con propósito y aprende en el camino.",
+"Tu dedicación puede abrir nuevas oportunidades."
+]
+},
+"Disciplina":{
+a:[
+"La disciplina te mantiene en movimiento.",
+"Cumplir tus compromisos fortalece tu carácter.",
+"La constancia vale más que una promesa.",
+"Los hábitos construyen tu futuro.",
+"La organización transforma tus días.",
+"El compromiso se demuestra con acciones.",
+"Ser constante es una decisión diaria.",
+"La responsabilidad comienza contigo.",
+"El trabajo silencioso produce resultados.",
+"Tu rutina puede acercarte a tus sueños."
+],
+b:[
+"Haz lo que debes incluso cuando cueste.",
+"No dependas solamente de la motivación.",
+"Respeta tus tiempos y cumple tus objetivos.",
+"Cada hábito positivo suma a tu crecimiento.",
+"El progreso requiere orden y dedicación.",
+"Empieza hoy y mantén tu compromiso.",
+"Las acciones pequeñas crean grandes resultados.",
+"Aprende a ser constante contigo mismo.",
+"Tu esfuerzo diario construye oportunidades.",
+"La disciplina convierte los planes en avances."
+]
+},
+"Mentalidad positiva":{
+a:[
+"Una mente abierta encuentra posibilidades.",
+"Tu actitud influye en tu día.",
+"Siempre existe algo nuevo que aprender.",
+"Los pensamientos positivos pueden darte impulso.",
+"Una dificultad no significa que todo esté perdido.",
+"Busca oportunidades en los momentos difíciles.",
+"Cada amanecer trae una nueva posibilidad.",
+"Tu forma de pensar cambia tu perspectiva.",
+"Alimenta tu mente con buenas ideas.",
+"La esperanza mantiene vivos tus proyectos."
+],
+b:[
+"Enfócate en lo que puedes mejorar.",
+"Mira los desafíos con curiosidad y valentía.",
+"Elige avanzar en lugar de quedarte inmóvil.",
+"Valora las cosas buenas de cada jornada.",
+"Una buena actitud puede abrir nuevas puertas.",
+"Encuentra lecciones en cada experiencia.",
+"Cuida tus pensamientos y tus decisiones.",
+"Siempre puedes encontrar una razón para continuar.",
+"Confía en las posibilidades que tienes delante.",
+"Construye un día mejor con pequeñas acciones."
+]
+},
+"Amor propio":{
+a:[
+"Tu valor no depende de los demás.",
+"Aprender a respetarte es una fortaleza.",
+"Mereces reconocer tus propios avances.",
+"Tu historia tiene un valor único.",
+"Ser tú mismo es parte de tu fortaleza.",
+"Reconoce todo lo que has aprendido.",
+"Tu bienestar también merece atención.",
+"Trátate con comprensión y respeto.",
+"No necesitas compararte para crecer.",
+"Tu identidad merece respeto y cuidado."
+],
+b:[
+"Valora tus cualidades y sigue desarrollándolas.",
+"Permítete aprender sin exigirte perfección.",
+"Reconoce tus logros, incluso los pequeños.",
+"Tu camino no tiene que parecerse al de otros.",
+"Respeta tus límites y celebra tus esfuerzos.",
+"Date tiempo para descubrir tu potencial.",
+"Habla contigo con paciencia y respeto.",
+"Tu progreso merece ser reconocido.",
+"Aprende a confiar en tus decisiones.",
+"Ser diferente también puede ser una fortaleza."
+]
+},
+"Deporte y esfuerzo":{
+a:[
+"Cada entrenamiento es una oportunidad para mejorar.",
+"El deporte enseña disciplina y compañerismo.",
+"Los grandes deportistas también fueron principiantes.",
+"Cada partido es una nueva experiencia.",
+"El talento necesita preparación.",
+"La constancia fortalece tus habilidades.",
+"El trabajo en equipo multiplica oportunidades.",
+"Los entrenamientos construyen confianza.",
+"Un deportista aprende de ganar y perder.",
+"Cada esfuerzo cuenta dentro y fuera del campo."
+],
+b:[
+"Entrena con responsabilidad y disfruta el proceso.",
+"Respeta a tus compañeros y rivales.",
+"Aprende de cada partido y sigue creciendo.",
+"La técnica mejora con práctica y paciencia.",
+"Descansa bien para recuperar tu energía.",
+"Tu actitud también forma parte del equipo.",
+"Juega con pasión, respeto y compromiso.",
+"Los objetivos deportivos requieren constancia.",
+"Cada entrenamiento te deja una enseñanza.",
+"Disfruta el deporte y da lo mejor de ti."
+]
+},
+"Sueños y futuro":{
+a:[
+"Los sueños grandes comienzan con decisiones pequeñas.",
+"Tu futuro está lleno de posibilidades.",
+"Cada día puedes acercarte a lo que imaginas.",
+"Las ideas pueden convertirse en proyectos.",
+"El mañana se prepara con acciones de hoy.",
+"Imagina nuevas posibilidades para tu vida.",
+"Los sueños necesitan tiempo para crecer.",
+"Tu visión puede orientar tus decisiones.",
+"El futuro ofrece caminos que aún no conoces.",
+"Cada proyecto comienza con una idea."
+],
+b:[
+"No dejes de aprender ni de explorar.",
+"Construye tu camino con paciencia y valor.",
+"Trabaja hoy por las oportunidades de mañana.",
+"Permite que tus metas inspiren tus acciones.",
+"Da el primer paso aunque no conozcas todo el camino.",
+"Convierte tus sueños en objetivos concretos.",
+"Prepárate para aprovechar nuevas oportunidades.",
+"Ten paciencia con tus propios procesos.",
+"Tu esfuerzo puede construir un futuro diferente.",
+"El mejor momento para comenzar es ahora."
+]
+},
+"Confianza":{
+a:[
+"Confía en las capacidades que estás desarrollando.",
+"Tu voz y tus ideas merecen ser escuchadas.",
+"Atreverse a intentar también es una victoria.",
+"Puedes aprender aquello que todavía no sabes.",
+"Cada experiencia fortalece tu seguridad.",
+"Reconoce tus habilidades y continúa practicando.",
+"Tu opinión también tiene importancia.",
+"La confianza crece con la experiencia.",
+"No permitas que una duda decida todo por ti.",
+"Enfrentar un reto demuestra valentía."
+],
+b:[
+"Da lo mejor de ti sin buscar la perfección.",
+"Aprende a reconocer tus fortalezas.",
+"Confía en tus decisiones y sigue aprendiendo.",
+"Cada intento te enseña algo valioso.",
+"Tu potencial merece una oportunidad.",
+"Habla con seguridad y actúa con respeto.",
+"El valor aparece cuando decides participar.",
+"Avanza con serenidad y determinación.",
+"Puedes sorprenderte de lo que eres capaz de aprender.",
+"Ten confianza en tu capacidad para mejorar."
+]
+},
+"Estudio y aprendizaje":{
+a:[
+"Cada página leída puede abrir una puerta.",
+"El conocimiento amplía tus oportunidades.",
+"Estudiar hoy es invertir en tu futuro.",
+"Cada error puede convertirse en una lección.",
+"Aprender requiere curiosidad y paciencia.",
+"Las preguntas son el comienzo del conocimiento.",
+"Un buen estudiante nunca deja de aprender.",
+"La educación construye nuevas posibilidades.",
+"Cada clase puede enseñarte algo importante.",
+"El esfuerzo académico forma tu carácter."
+],
+b:[
+"Dedica tiempo a descubrir cosas nuevas.",
+"Pregunta, investiga y continúa aprendiendo.",
+"Organiza tus estudios y confía en tu progreso.",
+"No te rindas ante un tema complicado.",
+"Cada ejercicio resuelto aumenta tu experiencia.",
+"El conocimiento que construyes te acompaña siempre.",
+"Estudiar con constancia produce avances.",
+"Aprende a tu ritmo y sigue adelante.",
+"Tu curiosidad puede llevarte muy lejos.",
+"El aprendizaje es una herramienta para toda la vida."
+]
+},
+"Perseverancia":{
+a:[
+"Continuar también es una forma de valentía.",
+"Los caminos importantes requieren paciencia.",
+"Cada dificultad puede enseñarte a mejorar.",
+"No todos los avances se notan inmediatamente.",
+"Un tropiezo no elimina lo que has conseguido.",
+"La paciencia acompaña a los grandes proyectos.",
+"Seguir intentando demuestra compromiso.",
+"Los resultados necesitan tiempo y dedicación.",
+"Cada nuevo intento puede traer una oportunidad.",
+"El camino puede ser difícil, pero valioso."
+],
+b:[
+"Mantén tu propósito y avanza paso a paso.",
+"No abandones por una dificultad temporal.",
+"Aprende de lo ocurrido y vuelve a intentarlo.",
+"Ten paciencia con los resultados.",
+"Tu constancia puede marcar la diferencia.",
+"Los desafíos también forman parte del crecimiento.",
+"Continúa construyendo aquello que te importa.",
+"Cada jornada es una oportunidad para progresar.",
+"Valora el camino tanto como la meta.",
+"Persevera con inteligencia, paciencia y esperanza."
+]
+}
+};
+
+// CREAR 1000 COMBINACIONES
+const frases=[];
+
+Object.entries(banco).forEach(([categoria,datos])=>{
+datos.a.forEach((primera,i)=>{
+datos.b.forEach((segunda,j)=>{
+frases.push({
+id:categoria+"-"+i+"-"+j,
+categoria,
+texto:primera+" "+segunda
+});
+});
+});
+});
+
+// VARIABLES
+let fraseActual=frases[0];
+let categoriaActual="Todas";
+let bolsa=[];
+let vistas=0;
+
+let favoritos=[];
+
+try{
+favoritos=JSON.parse(localStorage.getItem("motivat_favoritos")||"[]");
+if(!Array.isArray(favoritos))favoritos=[];
+}catch(e){favoritos=[];}
+
+// MEZCLAR
+function mezclar(lista){
+const copia=[...lista];
+for(let i=copia.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[copia[i],copia[j]]=[copia[j],copia[i]];
+}
+return copia;
+}
+
+// NUEVA FRASE
+function nuevaFrase(){
+if(bolsa.length===0){
+const disponibles=frases.filter(f=>
+categoriaActual==="Todas"||f.categoria===categoriaActual
+);
+bolsa=mezclar(disponibles);
+}
+
+fraseActual=bolsa.pop();
+vistas++;
+
+document.getElementById("frase").textContent="«"+fraseActual.texto+"»";
+document.getElementById("categoriaActual").textContent=fraseActual.categoria.toUpperCase();
+document.getElementById("mensaje").textContent="";
+
+actualizarDatos();
+}
+
+// SELECCIONAR CATEGORÍA
+function seleccionarCategoria(categoria){
+categoriaActual=categoria;
+bolsa=[];
+
+irA("inicio",document.querySelector('.nav-btn[onclick*="inicio"]'));
+
+nuevaFrase();
+}
+
+// GUARDAR FAVORITO
+function guardarFavorito(){
+if(favoritos.some(f=>f.id===fraseActual.id)){
+document.getElementById("mensaje").textContent="Esta frase ya está guardada ❤️";
+return;
+}
+
+favoritos.push(fraseActual);
+guardarDatos();
+document.getElementById("mensaje").textContent="¡Frase guardada! ❤️";
+actualizarDatos();
+}
+
+// GUARDAR EN EL NAVEGADOR
+function guardarDatos(){
+try{
+localStorage.setItem("motivat_favoritos",JSON.stringify(favoritos));
+}catch(e){
+console.error("No se pudieron guardar los favoritos",e);
+}
+}
+
+// MOSTRAR FAVORITOS
+function mostrarFavoritos(){
+const lista=document.getElementById("listaFavoritos");
+lista.innerHTML="";
+
+if(favoritos.length===0){
+lista.innerHTML='<div class="resultado-categoria">Todavía no tienes frases favoritas. Guarda tus frases preferidas con ❤️.</div>';
+return;
+}
+
+favoritos.forEach(f=>{
+const tarjeta=document.createElement("div");
+tarjeta.className="favorito-item";
+
+const texto=document.createElement("p");
+texto.textContent="«"+f.texto+"»";
+
+const categoria=document.createElement("small");
+categoria.textContent="📌 "+f.categoria;
+
+const botones=document.createElement("div");
+botones.className="botones-favorito";
+
+const copiar=document.createElement("button");
+copiar.textContent="📋 Copiar";
+copiar.onclick=()=>copiarTexto(f.texto);
+
+const eliminar=document.createElement("button");
+eliminar.textContent="🗑️ Eliminar";
+eliminar.className="eliminar";
+eliminar.onclick=()=>eliminarFavorito(f.id);
+
+botones.append(copiar,eliminar);
+tarjeta.append(texto,categoria,botones);
+lista.appendChild(tarjeta);
+});
+}
+
+// ELIMINAR
+function eliminarFavorito(id){
+favoritos=favoritos.filter(f=>f.id!==id);
+guardarDatos();
+mostrarFavoritos();
+actualizarDatos();
+}
+
+// ESTADÍSTICAS
+function actualizarDatos(){
+document.getElementById("cantidadFrases").textContent=frases.length;
+document.getElementById("cantidadFavoritos").textContent=favoritos.length;
+document.getElementById("cantidadVistas").textContent=vistas;
+document.getElementById("perfilFavoritos").textContent=favoritos.length;
+}
+
+// COPIAR
+async function copiarTexto(texto){
+try{
+await navigator.clipboard.writeText(texto);
+document.getElementById("mensaje").textContent="¡Copiado correctamente! 📋";
+}catch(e){
+const area=document.createElement("textarea");
+area.value=texto;
+document.body.appendChild(area);
+area.select();
+document.execCommand("copy");
+area.remove();
+document.getElementById("mensaje").textContent="¡Frase copiada! 📋";
+}
+}
+
+function copiarFrase(){
+copiarTexto(fraseActual.texto);
+}
+
+// WHATSAPP
+function compartir(){
+const texto=encodeURIComponent("✨ MOTIVA-T ✨\n\n"+fraseActual.texto);
+window.open("https://wa.me/?text="+texto,"_blank");
+}
+
+// FRASE DEL DÍA
+function cargarFraseDia(){
+const fecha=new Date();
+const clave=fecha.getFullYear()*10000+(fecha.getMonth()+1)*100+fecha.getDate();
+const numero=clave%frases.length;
+
+document.getElementById("fraseDia").textContent="«"+frases[numero].texto+"»";
+}
+
+function copiarDia(){
+copiarTexto(document.getElementById("fraseDia").textContent);
+}
+
+// NAVEGACIÓN
+function irA(id,boton){
+document.querySelectorAll(".pantalla").forEach(p=>p.classList.remove("activa"));
+document.getElementById(id).classList.add("activa");
+
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("activo"));
+
+if(boton)boton.classList.add("activo");
+
+if(id==="favoritos")mostrarFavoritos();
+}
+
+// INICIAR
+function iniciar(){
+cargarFraseDia();
+nuevaFrase();
+actualizarDatos();
+console.log("MOTIVA-T: "+frases.length+" frases cargadas.");
+}
+
+iniciar();
+
+</script>
+</body>
+</html>
